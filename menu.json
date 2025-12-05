@@ -1,0 +1,19 @@
+{
+  "menu": {
+    "Burgers": [
+      {"id": "BG1", "name": "Classic Burger", "price_egp": 45, "code": "BG1"},
+      {"id": "BG2", "name": "Cheese Burger", "price_egp": 55, "code": "BG2"},
+      {"id": "BG3", "name": "Spicy Burger", "price_egp": 50, "code": "BG3"}
+    ],
+    "Sides": [
+      {"id": "SD1", "name": "Fries", "price_egp": 20, "code": "SD1"},
+      {"id": "SD2", "name": "Coleslaw", "price_egp": 15, "code": "SD2"},
+      {"id": "SD3", "name": "Onion Rings", "price_egp": 25, "code": "SD3"}
+    ],
+    "Drinks": [
+      {"id": "DR1", "name": "Pepsi", "price_egp": 10, "code": "DR1"},
+      {"id": "DR2", "name": "Lemonade", "price_egp": 12, "code": "DR2"},
+      {"id": "DR3", "name": "Iced Tea", "price_egp": 11, "code": "DR3"}
+    ]
+  }
+}

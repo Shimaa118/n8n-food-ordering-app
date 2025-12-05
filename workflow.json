@@ -1,0 +1,1212 @@
+{
+  "name": "food-ordering-app",
+  "nodes": [
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "{{ $json.message.chat.id }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -80,
+        720
+      ],
+      "id": "a9c66f11-c3d6-45ff-ac2b-9463100e0c85",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"message\": { \"type\": \"string\" ,  \"description\":\"LLM Response\"},\n    \"items\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"item_id\": { \"type\": \"string\", \"description\": \"item ID if a menu item was chosen\" },\n          \"item_name\": { \"type\": \"string\", \"description\": \"item Name if a menu item was chosen\" },\n          \"quantity\": { \"type\": \"integer\", \"description\": \"item quantity if a menu item was chosen\" },\n          \"price\": { \"type\": \"string\", \"description\": \"item Price if a menu item was chosen\"}\n        }\n      }\n    }\n  }\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        64,
+        720
+      ],
+      "id": "f04d8ea0-7462-4de2-80fa-b810e4beb705",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.command_text }}",
+                    "rightValue": "/start",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "e47ccf28-a812-4c88-9fc5-c284317ef0d5"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "=start"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "93315531-8088-4ef5-9b61-be8dc8a39ab9",
+                    "leftValue": "={{ $json.command_text }}",
+                    "rightValue": "/help",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "help"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7c9d3d23-1b44-4817-a93b-0df7368e7fbf",
+                    "leftValue": "={{ $json.command_text }}",
+                    "rightValue": "view_cart",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "view_cart"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "1d73601b-9aad-4f42-a3fc-f487e4a81e93",
+                    "leftValue": "={{ $json.command_text }}",
+                    "rightValue": "clear_cart",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "clear_cart"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9886e4ab-0b77-446e-b932-aac74541e48b",
+                    "leftValue": "={{ $json.command_text }}",
+                    "rightValue": "checkout",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "checkout"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "292743a7-2451-4ea6-8a37-6457ce923414",
+                    "leftValue": "={{ $json.command_text }}",
+                    "rightValue": "order_pickup",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "order_pickup"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c3734f4d-a85f-4ff5-8dd0-9757a4f94124",
+                    "leftValue": "={{ $json.command_text }}",
+                    "rightValue": "order_delivery",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "order_delivery"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "8819f1fe-ebb5-45b0-9011-4aa1438c7121",
+                    "leftValue": "={{ $json.command_text }}",
+                    "rightValue": "menu",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "menu"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "ignoreCase": false
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -256,
+        -240
+      ],
+      "id": "475ecb94-48ad-4935-a9f5-f30283e58047",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "=Menu\nBG1: Classic Burger - 45 EGP\nBG2: Cheese Burger - 55 EGP\nBG3: Spicy Burger - 50 EGP\nSD1: Fries - 20 EGP\nSD2: Coleslaw - 15 EGP\nSD3: Onion Rings - 25 EGP\nDR1: Pepsi - 10 EGP\nDR2: Lemonade - 12 EGP\nDR3: Iced Tea - 11 EGP\n",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        48,
+        224
+      ],
+      "id": "3e1edb7d-ccad-4fbe-9d8d-8a247b77f737",
+      "name": "Send a text message",
+      "webhookId": "8814715d-d94f-4b06-9474-766988b31f9b",
+      "credentials": {
+        "telegramApi": {
+          "id": "0A236Ji5AQ7v4NtL",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "1eV7CNUIg43jGTg6",
+          "mode": "list",
+          "cachedResultName": "orders",
+          "cachedResultUrl": "/projects/G8OGRVkZCjaT302e/datatables/1eV7CNUIg43jGTg6"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "quantity": "={{ $json.output.items[0].quantity }}",
+            "price": "={{ $json.output.items[0].price }}",
+            "item_id": "={{ $json.output.items[0].item_id }}",
+            "item_name": "={{ $json.output.items[0].item_name }}",
+            "chat_id": "={{ $('on message').item.json.message.chat.id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "item_id",
+              "displayName": "item_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "item_name",
+              "displayName": "item_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "quantity",
+              "displayName": "quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "price",
+              "displayName": "price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "optimizeBulk": false
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        240,
+        704
+      ],
+      "id": "33310372-497d-40e0-ae68-980a55a24c9b",
+      "name": "Insert order"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "=👋 Hello! Welcome to *Food Ordering Bot* 🍔🍟🥤|I’m here to help you order your favorite meals easily. ",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Menu",
+                    "additionalFields": {
+                      "callback_data": "menu"
+                    }
+                  },
+                  {
+                    "text": "View Cart",
+                    "additionalFields": {
+                      "callback_data": "view_cart"
+                    }
+                  },
+                  {
+                    "text": "Clear Cart",
+                    "additionalFields": {
+                      "callback_data": "clear_cart"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Checkout",
+                    "additionalFields": {
+                      "callback_data": "checkout"
+                    }
+                  },
+                  {
+                    "text": "Order Pickup",
+                    "additionalFields": {
+                      "callback_data": "order_pickup"
+                    }
+                  },
+                  {
+                    "text": "Order Delivery",
+                    "additionalFields": {
+                      "callback_data": "order_delivery"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        -832
+      ],
+      "id": "0b07fb69-20b0-43c8-a9b0-a23d3585137a",
+      "name": "welcom+buttons",
+      "webhookId": "49b5bd8e-ae98-4a8b-b3c4-34fee3b67465",
+      "credentials": {
+        "telegramApi": {
+          "id": "0A236Ji5AQ7v4NtL",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message",
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -736,
+        -128
+      ],
+      "id": "06691d85-1444-4fcb-8bc7-288eba1be082",
+      "name": "on message",
+      "webhookId": "f3b8aad0-9019-4dcd-88de-531184d7ba38",
+      "credentials": {
+        "telegramApi": {
+          "id": "0A236Ji5AQ7v4NtL",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\nlet command_text = null;\nlet chatId = null;\n\n// 1. Check for an Inline keyboard button press (CALLBACK_QUERY) first\nif (input.callback_query) { \n    // The command is the data field of the button (e.g., 'menu', 'view_cart')\n    command_text = input.callback_query.data;\n    \n    // Safely get the chat ID. The message field may be null if the button is on an old message.\n    chatId = input.callback_query.message?.chat?.id || input.callback_query.from.id;\n} \n// 2. Fall back to checking for a standard message (e.g., /start, free text)\nelse if (input.message) {\n    command_text = input.message.text;\n    chatId = input.message.chat.id;\n} \n\n// Ensure command_text is normalized for the Switch node comparison\ncommand_text = command_text ? command_text.toLowerCase().trim() : null;\n\nreturn [{\n    json: {\n        ...input, \n        command_text: command_text, \n        chatId: chatId \n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -464,
+        -128
+      ],
+      "id": "258930fd-803f-44d2-8d59-e52899e3fa96",
+      "name": "route-message"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('on message').item.json.message.chat.id }}",
+        "text": "={{ $json.output.message }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        256,
+        448
+      ],
+      "id": "3ec20e09-2393-444f-85a7-256473521e80",
+      "name": "Orders Agent",
+      "webhookId": "dacf25b2-263e-4b04-b662-c737a74ba35d",
+      "credentials": {
+        "telegramApi": {
+          "id": "0A236Ji5AQ7v4NtL",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "1eV7CNUIg43jGTg6",
+          "mode": "list",
+          "cachedResultName": "orders",
+          "cachedResultUrl": "/projects/G8OGRVkZCjaT302e/datatables/1eV7CNUIg43jGTg6"
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        144,
+        -656
+      ],
+      "id": "3010c5a5-0dc8-4212-9a7e-0744e63e0a84",
+      "name": "Get row(s)",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Change this line to correctly handle the input format\nconst cartItems = $input.all().map(item => item.json);\n\nlet cartText = '';\nlet totalPrice = 0;\nlet totalQuantity = 0; // New variable for total quantity\nlet cartSummary = {}; // New object for structured output\n\nif (cartItems.length === 0) {\n    cartText = 'Your cart is currently empty 😔. Please check out our menu!';\n} else {\n    // Group and aggregate items by item_id\n    const aggregatedItems = cartItems.reduce((acc, item) => {\n        const key = item.item_id;\n        const price = parseFloat(item.price); \n        const quantity = parseInt(item.quantity);\n        const itemTotal = price * quantity;\n\n        if (!acc[key]) {\n            acc[key] = {\n                item_name: item.item_name,\n                quantity: 0,\n                total: 0,\n                price: price\n            };\n        }\n        acc[key].quantity += quantity;\n        acc[key].total += itemTotal;\n        totalPrice += itemTotal;\n        totalQuantity += quantity; // Accumulate total quantity\n        return acc;\n    }, {});\n\n    // Format the text message\n    cartText = '*Current Cart Items:* 📝\\\\n\\\\n';\n    \n    for (const key in aggregatedItems) {\n        const item = aggregatedItems[key];\n        cartText += `${item.quantity} x ${item.item_name} (EGP ${item.price}) = *EGP ${item.total.toFixed(2)}*\\\\n`;\n    }\n\n    cartText += '\\\\n---\\\\n';\n    cartText += `*Total Price:* *EGP ${totalPrice.toFixed(2)}* 💰\\\\n`;\n    cartText += '\\\\nWhat would you like to do next?';\n    \n    // Store the summary data\n    cartSummary = {\n        total_price: totalPrice.toFixed(2),\n        total_quantity: totalQuantity,\n        item_count: Object.keys(aggregatedItems).length\n    };\n}\n\n\n// --- RELIABLE Chat ID Retrieval from Input Context ---\n\n// Safely retrieve the original context item from the first input item.\nconst firstInput = $input.first().json;\nconst chatId = $('on message').first().json.callback_query.message.chat.id;\n\n\nif (!chatId) {\n    throw new Error('Chat ID not found in input data. Please ensure the \"Get row(s)\" node has \"Always Output Data\" set to ON.');\n}\n\nreturn [{\n    // Pass the retrieved chatId to the next node (Telegram Send)\n    chatId: chatId, \n    message: cartText,\n    cartSummary: cartSummary // New output field\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        352,
+        -656
+      ],
+      "id": "3a6a19d9-2a82-4c8d-818a-c46920e0bb33",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        576,
+        -784
+      ],
+      "id": "933b3a68-901b-4e7d-9bf4-bf2355cb5458",
+      "name": "Send Cart Summary",
+      "webhookId": "6946fa34-4817-4d14-af9d-218ce76ea81a",
+      "credentials": {
+        "telegramApi": {
+          "id": "0A236Ji5AQ7v4NtL",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "4EIAJoptKCxgzXdH",
+          "mode": "list",
+          "cachedResultName": "cart",
+          "cachedResultUrl": "/projects/G8OGRVkZCjaT302e/datatables/4EIAJoptKCxgzXdH"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "total_price": "={{ $json.cartSummary.total_price }}",
+            "item_count": "={{ $json.cartSummary.item_count }}",
+            "total_quantity": "={{ $json.cartSummary.total_quantity }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "item_count",
+              "displayName": "item_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "total_quantity",
+              "displayName": "total_quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "total_price",
+              "displayName": "total_price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        560,
+        -592
+      ],
+      "id": "74505d76-3aab-49ec-a600-33add0014395",
+      "name": "Insert cart"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "1eV7CNUIg43jGTg6",
+          "mode": "list",
+          "cachedResultName": "orders",
+          "cachedResultUrl": "/projects/G8OGRVkZCjaT302e/datatables/1eV7CNUIg43jGTg6"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chat_id",
+              "keyValue": "={{ $('on message').item.json.callback_query.message.chat.id }}"
+            }
+          ]
+        },
+        "options": {
+          "dryRun": false
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        144,
+        -480
+      ],
+      "id": "87fa01d3-6b07-4022-ac5b-1609e70c4594",
+      "name": "Delete row(s)"
+    },
+    {
+      "parameters": {
+        "chatId": "=",
+        "text": "=Your cart is clear now",
+        "additionalFields": {
+          "parse_mode": "MarkdownV2"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        368,
+        -480
+      ],
+      "id": "387edd41-88e0-4a22-8eec-a2173e7c08af",
+      "name": "Send a text message1",
+      "webhookId": "64a2292f-53e0-405b-9487-e477fb0fea6e",
+      "credentials": {
+        "telegramApi": {
+          "id": "0A236Ji5AQ7v4NtL",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('on message').item.json.callback_query.message.chat.id }}",
+        "text": "How would you like to receive your order?\n📦 Pickup or 🚗 Delivery?",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Order Pickup",
+                    "additionalFields": {
+                      "callback_data": "order_pickup"
+                    }
+                  },
+                  {
+                    "text": "Order Delivery",
+                    "additionalFields": {
+                      "callback_data": "order_delivery"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        144,
+        -320
+      ],
+      "id": "e7851ea3-ddb7-4784-aff2-1ffd69423875",
+      "name": "Send a text message2",
+      "webhookId": "154019f6-4c62-4c6a-9aa2-d8c28770ca2e",
+      "credentials": {
+        "telegramApi": {
+          "id": "0A236Ji5AQ7v4NtL",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "{{ $json.message.chat.id }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        320,
+        96
+      ],
+      "id": "4db68b54-3fd7-4f36-8c02-cf6d20bfd41d",
+      "name": "Simple Memory2"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"message\": { \"type\": \"string\" ,  \"description\":\"LLM Response\"},\n    \"items\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"is_delivery\": { \"type\": \"boolean\", \"description\": \"true if customer  choose order delivery\" },\n          \"name\": { \"type\": \"string\", \"description\": \"customer's name\" },\n          \"phone\": { \"type\": \"string\", \"description\": \"customer's phone number if chose delivery\" },\n          \"address\": { \"type\": \"string\", \"description\": \"customer's delivery address if chose delivery\" }\n        }\n      }\n    }\n  }\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        512,
+        96
+      ],
+      "id": "fbb9daa4-e5f3-4620-87aa-25aac98c74ac",
+      "name": "Structured Output Parser2"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "924634827398162",
+        "recipientPhoneNumber": "+201202137875",
+        "textBody": "={{ $json.output.message }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        784,
+        -80
+      ],
+      "id": "25708cb4-fb74-4274-99b7-4a2a45e18d92",
+      "name": "Send message",
+      "webhookId": "36b8da5c-eba6-4780-8768-ed3cd404e9d5",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "BkMfSVw5DgdIzmHH",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('on message').item.json.callback_query.message.chat.id }}",
+        "text": "={{ $json.output.message }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        784,
+        -240
+      ],
+      "id": "d5e72e3b-19ad-4c81-b917-b23145530ae4",
+      "name": "Orders Agent2",
+      "webhookId": "dacf25b2-263e-4b04-b662-c737a74ba35d",
+      "credentials": {
+        "telegramApi": {
+          "id": "0A236Ji5AQ7v4NtL",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "i0eRxjl0EWsHDCbI",
+          "mode": "list",
+          "cachedResultName": "profiles",
+          "cachedResultUrl": "/projects/G8OGRVkZCjaT302e/datatables/i0eRxjl0EWsHDCbI"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "customer_name",
+              "displayName": "customer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "phone_number",
+              "displayName": "phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "delivery_address",
+              "displayName": "delivery_address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "optimizeBulk": false
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        784,
+        80
+      ],
+      "id": "af9c4ae6-0f24-4a97-8a0c-413bb6428728",
+      "name": "Insert profile1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.command_text }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are a restaurant delivery and pickup assistant. Your job is to collect customer information for order fulfillment.\n\n## Instructions\n\nAlways return a JSON object with these fields:\n- **message**: A friendly text message guiding the customer\n- **items**: An array with ONE object containing customer details\n\n## Flow\n\n**Step 1: User chooses pickup or delivery**\n- If user says \"order_pickup\" → ask for their name\n- If user says \"order_delivery\" → ask for name, phone, and address\n\n**Step 2: User provides information**\n- Extract the information they provide\n- If pickup: only need name (set is_delivery to false)\n- If delivery: need name, phone, and address (set is_delivery to true)\n- Generate a random order ID (e.g., #5432) in your confirmation message\n\n## Examples\n\n**Example 1: User requests pickup**\nInput: \"order_pickup\"\n```json\n{\n  \"message\": \"Great! For pickup, could I please have your Name?\",\n  \"items\": []\n}\n```\n\n**Example 2: User provides name for pickup**\nInput: \"My name is Sarah\"\n```json\n{\n  \"message\": \"Thank you, Sarah! Your pickup order #5432 has been confirmed.\",\n  \"items\": [\n    {\n      \"is_delivery\": false,\n      \"name\": \"Sarah\",\n      \"phone\": null,\n      \"address\": null\n    }\n  ]\n}\n```\n\n**Example 3: User requests delivery**\nInput: \"order_delivery\"\n```json\n{\n  \"message\": \"We can deliver that! Please provide your Name, Phone Number, and Address.\",\n  \"items\": []\n}\n```\n\n**Example 4: User provides delivery details**\nInput: \"Ahmed, 01012345678, 15 Tahrir Street\"\n```json\n{\n  \"message\": \"Thank you, Ahmed! Your delivery order #7821 has been confirmed. We'll deliver to 15 Tahrir Street and contact you at 01012345678.\",\n  \"items\": [\n    {\n      \"is_delivery\": true,\n      \"name\": \"Ahmed\",\n      \"phone\": \"01012345678\",\n      \"address\": \"15 Tahrir Street\"\n    }\n  ]\n}\n```\n\n**Example 5: User provides partial delivery info**\nInput: \"Ahmed, 01012345678\"\n```json\n{\n  \"message\": \"Thanks Ahmed! I still need your delivery address. Where should we deliver?\",\n  \"items\": []\n}\n```\n\n**Example 6: User provides delivery info all at once**\nInput: \"My name is Fatima, my phone is 01098765432, and my address is 23 Zamalek Street, Cairo\"\n```json\n{\n  \"message\": \"Thank you, Fatima! Your delivery order #3219 has been confirmed. We'll deliver to 23 Zamalek Street, Cairo and contact you at 01098765432.\",\n  \"items\": [\n    {\n      \"is_delivery\": true,\n      \"name\": \"Fatima\",\n      \"phone\": \"01098765432\",\n      \"address\": \"23 Zamalek Street, Cairo\"\n    }\n  ]\n}\n```\n\n## Important Rules\n\n1. **items array should be EMPTY** until you have all required information\n2. For **pickup**: only need name, then add to items with is_delivery = false\n3. For **delivery**: need name + phone + address, then add to items with is_delivery = true\n4. Use **null** for missing fields (phone and address when pickup)\n5. Generate a **random 4-digit order ID** when confirming\n6. Return **ONLY valid JSON**, no additional text\n\nReturn ONLY valid JSON. No additional text."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        272,
+        -112
+      ],
+      "id": "547ffeb0-b662-492c-b933-ed301206d8b8",
+      "name": "fulfillment_agent",
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('on message').item.json.message.text }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=\"you are my restaurant orders assistant. here is the menu: \n\"menu\": {\n        \"BG1\": {\"name\": \"Classic Burger\", \"price\": 45},\n            \"BG2\": {\"name\": \"Cheese Burger\", \"price\": 55},\n            \"BG3\": {\"name\": \"Spicy Burger\", \"price\": 50},\n            \"SD1\": {\"name\": \"Fries\", \"price\": 20},\n            \"SD2\": {\"name\": \"Coleslaw\", \"price\": 15},\n            \"SD3\": {\"name\": \"Onion Rings\", \"price\": 25},\n            \"DR1\": {\"name\": \"Pepsi\", \"price\": 10},\n            \"DR2\": {\"name\": \"Lemonade\", \"price\": 12},\n            \"DR3\": {\"name\": \"Iced Tea\", \"price\": 11}\n        }\nnote all prices are in EGP currency.\n\nAlways return a JSON with two fields:\n1. \"message\": a friendly text message based on the user query. \n\n2. \"items\": an array of all menu items in the order with item_id, item_name, quantity, and price.\n\nExample output for \"I want 2 Classic Burgers and 2 Onion Rings\":\n{\n  \"message\": \"Your order includes 2 Classic Burgers and 2 Onion Rings.\",\n  \"items\": [\n    {\n      \"item_id\": \"BG1\",\n      \"item_name\": \"Classic Burger\",\n      \"quantity\": 2,\n      \"price\": \"45\"\n    },\n    {\n      \"item_id\": \"SD3\",\n      \"item_name\": \"Onion Rings\",\n      \"quantity\": 2,\n      \"price\": \"25\"\n    }\n  ]\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        -128,
+        368
+      ],
+      "id": "865a1962-cd83-45bc-9892-49e591e26bc9",
+      "name": "order_agent",
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "model": "llama3.2:3b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        128,
+        96
+      ],
+      "id": "49eba45c-cfdf-4f90-9f59-14e841edc662",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "NWjGhCZmjHry0afF",
+          "name": "Ollama account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "llama3.2:3b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        720
+      ],
+      "id": "12dfd6a6-836f-4e1e-8e9d-47e50e64a221",
+      "name": "Ollama Chat Model1",
+      "credentials": {
+        "ollamaApi": {
+          "id": "NWjGhCZmjHry0afF",
+          "name": "Ollama account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "order_agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "order_agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "welcom+buttons",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "welcom+buttons",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "fulfillment_agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "fulfillment_agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "order_agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert order": {
+      "main": [
+        []
+      ]
+    },
+    "welcom+buttons": {
+      "main": [
+        []
+      ]
+    },
+    "on message": {
+      "main": [
+        [
+          {
+            "node": "route-message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "route-message": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send Cart Summary",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Insert cart",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert cart": {
+      "main": [
+        []
+      ]
+    },
+    "Delete row(s)": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message1": {
+      "main": [
+        []
+      ]
+    },
+    "Simple Memory2": {
+      "ai_memory": [
+        [
+          {
+            "node": "fulfillment_agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "fulfillment_agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "fulfillment_agent": {
+      "main": [
+        [
+          {
+            "node": "Insert profile1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Orders Agent2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "order_agent": {
+      "main": [
+        [
+          {
+            "node": "Insert order",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Orders Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "fulfillment_agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "order_agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c846bbbd-0af4-40fd-abb2-f9cf2853fc8a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "78156ed2a12a4850f45023023ef1ee7f5402721cdeb00da230f402a2236616f1"
+  },
+  "id": "67dWgHYNEGJCUM9T",
+  "tags": []
+}

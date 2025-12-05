@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  n8n:
+    image: n8n/n8n:latest
+    container_name: n8n_chatbot
+    restart: always
+    ports:
+      - "5678:5678"
+    environment:
+      # General n8n configuration
+      - N8N_HOST=${N8N_HOST}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http # Use https in production with a proxy
+      - N8N_BASIC_AUTH_ACTIVE=false
+      - WEBHOOK_URL=http://${N8N_HOST}:5678/
+      - VUE_APP_WEBHOOK_URL=http://${N8N_HOST}:5678/
+      # Telegram Credentials Placeholder
+      - TELEGRAM_BOT_TOKEN_ID=0A236Ji5AQ7v4NtL # This should be a credential ID in a real setup
+      # WhatsApp Placeholder (Bonus)
+      - WA_PHONE_ID=${WA_PHONE_ID}
+      - WA_TOKEN=${WA_TOKEN}
+      # Ollama/LLM Configuration
+      - LLM_API_URL=http://ollama:11434/v1 # Ollama compatible endpoint
+      - LLM_MODEL=llama3.1:8b
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama_llm
+    restart: always
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    # Command to ensure the model is pulled and ready at startup
+    command: >
+      /bin/sh -c "ollama pull ${LLM_MODEL} && ollama serve"
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+      - LLM_MODEL=llama3.1:8b # Needs to match the N8N configuration
+
+volumes:
+  n8n_data:
+  ollama_models:
